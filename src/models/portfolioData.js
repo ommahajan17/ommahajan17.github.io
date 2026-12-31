@@ -30,6 +30,7 @@ export const portfolio = {
     availability: 'Open to Software Engineering Jobs',
     summary: 'I am a final-year Computer Engineering student and software engineer from Pune. I build backend services with Java and Spring Boot, mobile apps with Flutter, and practical AI/ML features — backed by strong fundamentals in OOP, DSA, and DBMS.',
     focus: ['Java & Spring Boot', 'Backend Architecture', 'Full-Stack Web', 'Flutter Mobile', 'AI / RAG Engineering', 'IoT & Connected Systems'],
+    website: 'https://ommahajan17.github.io/',
     // Optional: add a free Formspree endpoint (https://formspree.io/f/your-id) or Web3Forms key
     // to switch the contact form from instant Gmail compose to silent background delivery.
     formspreeEndpoint: '',

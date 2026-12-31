@@ -1,5 +1,7 @@
 # Om Mahajan — Full-Stack, Mobile & AI Software Engineer
 
+**Live Portfolio:** [https://ommahajan17.github.io/](https://ommahajan17.github.io/)
+
 A bright, executive personal portfolio built with **HTML, CSS, and modern ES Modules** using a clean zero-dependency MVC architecture. Features interactive SVG data visualizations, bespoke architecture artwork, a plug-and-play `assets/` image system, live search & filtering, print-ready summary styling, and two refined light palettes (**Daylight Crisp** and **Warm Paper**).
 
 ## Run locally

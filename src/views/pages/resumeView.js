@@ -25,6 +25,7 @@ export function renderResumeSheet() {
   const linkedinUrl = sanitizeUrl(profile.links?.linkedin);
   const githubUrl = sanitizeUrl(profile.links?.github);
   const gitlabUrl = sanitizeUrl(profile.links?.gitlab);
+  const websiteUrl = sanitizeUrl(profile.website);
   const certsUrl = sanitizeUrl(PortfolioModel.getCertificatesUrl());
 
   const coreProjects = projects.slice(0, 5);
@@ -44,6 +45,8 @@ export function renderResumeSheet() {
             <span>${escapeHTML(profile.location)}</span>
           </div>
           <div class="cv-contact-line cv-contact-line--links">
+            ${websiteUrl ? `<a href="${escapeHTML(websiteUrl)}" target="_blank" rel="noopener noreferrer">Portfolio: ${escapeHTML(cleanDisplayUrl(websiteUrl))}</a>` : ''}
+            ${websiteUrl && (linkedinUrl || githubUrl) ? '<span>·</span>' : ''}
             ${linkedinUrl ? `<a href="${escapeHTML(linkedinUrl)}" target="_blank" rel="noopener noreferrer">LinkedIn: ${escapeHTML(cleanDisplayUrl(linkedinUrl))}</a>` : ''}
             ${linkedinUrl && githubUrl ? '<span>·</span>' : ''}
             ${githubUrl ? `<a href="${escapeHTML(githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub: ${escapeHTML(cleanDisplayUrl(githubUrl))}</a>` : ''}
