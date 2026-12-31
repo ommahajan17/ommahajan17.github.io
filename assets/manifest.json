@@ -1,0 +1,16 @@
+{
+  "profile": "./assets/profile/Om.jpeg",
+  "walletx": "./assets/projects/walletx.jpg",
+  "societysync": "./assets/projects/societysync.jpg",
+  "pashuarogya": "./assets/projects/pashuarogya.jpg",
+  "curopilot": "./assets/projects/curopilot.jpg",
+  "civic-connect": "./assets/projects/civic-connect.jpg",
+  "vortex": "./assets/projects/vortex.jpg",
+  "sahyog-setu": "./assets/projects/sahyog-setu.jpg",
+  "token-optimizer": "./assets/projects/token-optimizer.svg",
+  "todo-app": "./assets/projects/todo-app.jpg",
+  "publication": "./assets/publication/pashuarogya-paper.jpg",
+  "zeal-avishkar": "./assets/achievements/zeal-avishkar.jpg",
+  "sih-2025": "./assets/achievements/sih-2025.jpg",
+  "prompt-engineering": "./assets/achievements/prompt-engineering.jpg"
+}

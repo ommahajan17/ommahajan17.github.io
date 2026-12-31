@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Token Optimizer Python AI/ML geometric illustration">
+  <defs>
+    <linearGradient id="toBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#eef2ff"/>
+      <stop offset="100%" stop-color="#f0fdfa"/>
+    </linearGradient>
+    <linearGradient id="prismGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="50%" stop-color="#ddd6fe" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#99f6e4" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="indigoBlock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="tealBlock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="violetBlock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#1e293b" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#toBg)"/>
+  <g stroke="#4f46e5" stroke-opacity="0.065" stroke-width="1">
+    <path d="M0 120h1280M0 240h1280M0 360h1280M0 480h1280M0 600h1280"/>
+    <path d="M160 0v720M320 0v720M480 0v720M640 0v720M800 0v720M960 0v720M1120 0v720"/>
+  </g>
+
+  <!-- Soft ambient glow circles -->
+  <circle cx="340" cy="360" r="240" fill="#6366f1" fill-opacity="0.07"/>
+  <circle cx="940" cy="360" r="220" fill="#0d9488" fill-opacity="0.08"/>
+
+  <!-- Left: Unoptimized scattered token blocks -->
+  <g filter="url(#softShadow)">
+    <rect x="130" y="185" width="96" height="58" rx="14" fill="#ffffff" stroke="#c7d2fe" stroke-width="2"/>
+    <rect x="150" y="206" width="56" height="14" rx="7" fill="#c7d2fe"/>
+
+    <rect x="255" y="155" width="118" height="58" rx="14" fill="url(#violetBlock)"/>
+    <rect x="278" y="176" width="72" height="14" rx="7" fill="#ddd6fe" fill-opacity="0.85"/>
+
+    <rect x="165" y="278" width="142" height="62" rx="15" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+    <rect x="188" y="302" width="94" height="14" rx="7" fill="#818cf8"/>
+
+    <rect x="330" y="250" width="84" height="54" rx="14" fill="url(#indigoBlock)"/>
+    <rect x="350" y="270" width="44" height="14" rx="7" fill="#bfdbfe"/>
+
+    <rect x="140" y="382" width="108" height="58" rx="14" fill="#ffffff" stroke="#a5b4fc" stroke-width="2"/>
+    <rect x="162" y="404" width="64" height="14" rx="7" fill="#a5b4fc"/>
+
+    <rect x="272" y="366" width="128" height="58" rx="14" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"/>
+    <rect x="294" y="388" width="84" height="14" rx="7" fill="#6d28d9" fill-opacity="0.5"/>
+
+    <rect x="185" y="476" width="132" height="58" rx="14" fill="url(#indigoBlock)" opacity="0.9"/>
+    <rect x="208" y="498" width="86" height="14" rx="7" fill="#e0e7ff"/>
+  </g>
+
+  <!-- Flowing guide curves into prism -->
+  <g fill="none" stroke="#6366f1" stroke-opacity="0.28" stroke-width="2.5" stroke-dasharray="8 8">
+    <path d="M375 184 C470 184, 495 300, 560 330"/>
+    <path d="M416 277 C480 277, 505 335, 560 355"/>
+    <path d="M402 395 C475 395, 505 370, 560 375"/>
+    <path d="M320 505 C450 505, 500 410, 560 398"/>
+  </g>
+
+  <!-- Center: Optical Optimization Prism -->
+  <g filter="url(#softShadow)">
+    <polygon points="560,210 730,305 730,415 560,510" fill="url(#prismGrad)" stroke="#ffffff" stroke-width="3"/>
+    <polygon points="560,210 645,258 645,462 560,510" fill="#ffffff" fill-opacity="0.35"/>
+    <line x1="645" y1="258" x2="645" y2="462" stroke="#6366f1" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="645" cy="360" r="24" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
+    <path d="M636 360l7 7 13-15" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Outgoing streamlined path -->
+  <g fill="none" stroke="#0d9488" stroke-opacity="0.38" stroke-width="3" stroke-dasharray="8 6">
+    <path d="M730 338 L830 338"/>
+    <path d="M730 360 L830 360"/>
+    <path d="M730 382 L830 382"/>
+  </g>
+
+  <!-- Right: Clean optimized token stack card -->
+  <g filter="url(#softShadow)">
+    <rect x="832" y="236" width="318" height="248" rx="24" fill="#ffffff" stroke="#99f6e4" stroke-width="2.5"/>
+    <rect x="866" y="274" width="250" height="42" rx="12" fill="url(#tealBlock)"/>
+    <rect x="888" y="288" width="124" height="14" rx="7" fill="#ccfbf1"/>
+    <circle cx="1086" cy="295" r="9" fill="#ffffff"/>
+
+    <rect x="866" y="336" width="250" height="42" rx="12" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+    <rect x="888" y="350" width="154" height="14" rx="7" fill="#0d9488" fill-opacity="0.55"/>
+    <circle cx="1086" cy="357" r="7" fill="#0d9488"/>
+
+    <rect x="866" y="398" width="250" height="42" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+    <rect x="888" y="412" width="102" height="14" rx="7" fill="#4f46e5" fill-opacity="0.6"/>
+    <rect x="1002" y="412" width="52" height="14" rx="7" fill="#0d9488" fill-opacity="0.45"/>
+    <circle cx="1086" cy="419" r="7" fill="#4f46e5"/>
+  </g>
+</svg>

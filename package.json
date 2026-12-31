@@ -1,0 +1,14 @@
+{
+  "name": "om-mahajan-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Responsive, animated personal portfolio for Om Mahajan.",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs",
+    "sync-assets": "node scripts/sync-assets.mjs",
+    "set-domain": "node scripts/configure-domain.mjs",
+    "test": "node tests/smoke-test.mjs"
+  }
+}
