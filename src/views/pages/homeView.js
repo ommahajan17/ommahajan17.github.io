@@ -60,7 +60,7 @@ export function HomeView() {
             <span class="availability-dot"></span>
             <span>${escapeHTML(profile.availability)}</span>
           </div>
-          <h1 class="hero-title reveal">Om Mahajan.<br />Turning real problems<br />into <span class="serif-accent">working</span> software.</h1>
+          <h1 class="hero-title reveal">Hi, I'm Om Mahajan.<br />I turn real problems<br />into <span class="serif-accent">working</span> software.</h1>
           <p class="hero-rotating-line reveal"><span class="rotating-dot" aria-hidden="true"></span><span>Focused on:</span> <strong id="hero-rotating-role">${escapeHTML(initialRole)}</strong></p>
           <p class="hero-description reveal">${escapeHTML(profile.summary)}</p>
           <div class="hero-actions reveal">
