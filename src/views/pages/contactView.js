@@ -7,6 +7,8 @@ export function ContactView({ topic = '' } = {}) {
   const profile = PortfolioModel.getProfile();
   const phoneHref = profile.phone.replace(/[^+\d]/g, '');
   const gmailDirectUrl = ContactService.createGmailComposeUrl({ recipient: profile.email });
+  const deliveryMode = ContactService.getDeliveryMode(profile);
+  const isLiveApi = deliveryMode.isLiveApi;
   const linkedinUrl = sanitizeUrl(profile.links?.linkedin);
   const githubUrl = sanitizeUrl(profile.links?.github);
   const gitlabUrl = sanitizeUrl(profile.links?.gitlab);
@@ -90,11 +92,13 @@ export function ContactView({ topic = '' } = {}) {
 
           <form class="contact-form card-surface spot-card reveal" id="contact-form" novalidate>
             <div class="contact-form__top">
-              <span class="badge badge--emerald"><i class="live-pulse-dot" aria-hidden="true"></i> Live Direct Delivery</span>
+              <span class="badge badge--emerald"><i class="live-pulse-dot" aria-hidden="true"></i> ${isLiveApi ? 'Live Direct Delivery' : 'Instant Gmail Compose'}</span>
               <span class="meta-mono">* Required</span>
             </div>
             <h2>Send a message</h2>
-            <p class="form-subtitle">Messages send directly to Om's inbox — no desktop mail app needed. Or click <strong>Open in Gmail</strong> to compose right in your browser.</p>
+            <p class="form-subtitle">${isLiveApi
+              ? 'Messages deliver directly to Om\'s inbox — no desktop mail app needed.'
+              : 'Write your message below and click <strong>Send via Gmail</strong> — it opens Gmail Web pre-filled immediately (no desktop mail app needed).'}</p>
 
             <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="sr-honeypot" aria-hidden="true" />
 
@@ -126,15 +130,17 @@ export function ContactView({ topic = '' } = {}) {
             </label>
 
             <div class="form-actions-row">
-              <button class="button button--primary button--submit" type="submit" id="contact-submit-btn">Send Message ${icon('arrow', 16)}</button>
-              <button class="button button--outline" type="button" data-action="open-gmail-draft">${icon('mail', 15)} Open in Gmail</button>
+              <button class="button button--primary button--submit" type="submit" id="contact-submit-btn">${isLiveApi ? `Send Message ${icon('arrow', 16)}` : `${icon('mail', 15)} Send via Gmail ${icon('external', 14)}`}</button>
+              <button class="button button--outline" type="button" data-action="copy-draft-message">${icon('copy', 15)} Copy Message</button>
             </div>
             <div class="form-alt-links">
               <a href="mailto:${escapeHTML(profile.email)}" class="form-alt-link">Use desktop mail app (mailto)</a>
               <span aria-hidden="true">·</span>
               <button type="button" class="form-alt-link form-alt-btn" data-copy="${escapeHTML(profile.email)}" data-copy-label="Email">Copy email address</button>
             </div>
-            <p class="form-privacy-note">Delivered directly to <strong>${escapeHTML(profile.email)}</strong> via FormSubmit, or send straight from Gmail Web.</p>
+            <p class="form-privacy-note">${isLiveApi
+              ? `Delivered directly to <strong>${escapeHTML(profile.email)}</strong>, or use Gmail Web anytime.`
+              : `Opens Gmail Web pre-filled for <strong>${escapeHTML(profile.email)}</strong> — nothing is stored on any third-party server.`}</p>
             <div class="form-status-panel" id="form-status" role="status" aria-live="polite"></div>
           </form>
         </div>

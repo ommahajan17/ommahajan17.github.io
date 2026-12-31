@@ -251,10 +251,13 @@ assert.ok(gmailUrl.startsWith('https://mail.google.com/mail/?view=cm&fs=1&to='))
 assert.ok(gmailUrl.includes(encodeURIComponent(portfolio.profile.email)));
 assert.ok(gmailUrl.includes('su=') && gmailUrl.includes('body='));
 assert.ok(ContactService.createFormattedMessage({ name: 'Om', email: 'a@b.com', message: 'Hello there' }).includes('Hello there'));
-assert.ok(ContactView().includes('Send Message'));
-assert.ok(ContactView().includes('Open in Gmail'));
-assert.ok(ContactView().includes('Live Direct Delivery'));
+assert.equal(ContactService.getDeliveryMode({ formspreeEndpoint: '', web3formsAccessKey: '' }).type, 'gmail');
+assert.equal(ContactService.getDeliveryMode({ formspreeEndpoint: 'https://formspree.io/f/abcd1234' }).type, 'formspree');
+assert.ok(ContactView().includes('Send via Gmail'));
+assert.ok(ContactView().includes('Copy Message'));
+assert.ok(ContactView().includes('Instant Gmail Compose'));
 assert.ok(ContactView().includes('mail.google.com/mail/?view=cm'));
+assert.ok(!ContactView().includes('formsubmit.co'));
 assert.ok(ContactView().includes('name="_honey"'));
 
 console.log('All portfolio smoke tests passed.');

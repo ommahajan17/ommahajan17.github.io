@@ -410,6 +410,7 @@ export class PortfolioController {
       if (action === 'modal-next') this.stepModalProject(1);
       if (action === 'clear-topic') this.clearContactTopic();
       if (action === 'open-gmail-draft') this.openGmailDraft();
+      if (action === 'copy-draft-message') this.copyDraftMessage(actionElement);
       if (action === 'reset-project-filters') {
         this.projectFilter = 'All';
         this.projectQuery = '';
@@ -483,10 +484,32 @@ export class PortfolioController {
     const submitBtn = form.querySelector('#contact-submit-btn');
     const status = form.querySelector('#form-status');
     const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-    const recipient = PortfolioModel.getProfile().email;
+    const profile = PortfolioModel.getProfile();
+    const recipient = profile.email;
+    const mode = ContactService.getDeliveryMode(profile);
     const gmailUrl = ContactService.createGmailComposeUrl({ ...fields, recipient });
     const mailtoUrl = ContactService.createMailtoUrl({ ...fields, recipient });
     const formattedText = ContactService.createFormattedMessage(fields);
+
+    // Instant reliable mode: open Gmail Web Compose immediately with zero broken network errors.
+    if (!mode.isLiveApi) {
+      const popup = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      if (status) {
+        status.className = 'form-status-panel is-visible is-success';
+        status.innerHTML = `
+          <div class="form-status-head">${icon('check', 16)}<strong>${popup ? 'Gmail opened with your message!' : 'Message ready to send in Gmail!'}</strong></div>
+          <p>${popup
+            ? `Review your pre-filled draft in the new Gmail tab and click <strong>Send</strong> to deliver it straight to <strong>${escapeHTML(recipient)}</strong>.`
+            : `Click <strong>Open Pre-Filled Gmail</strong> below (your browser blocked the automatic tab), or copy the message in one click.`}</p>
+          <div class="form-status-actions">
+            <a class="button button--primary button--small" href="${escapeHTML(gmailUrl)}" target="_blank" rel="noopener noreferrer">${icon('mail', 14)} Open Pre-Filled Gmail</a>
+            <button type="button" class="button button--outline button--small" data-copy="${escapeHTML(formattedText)}" data-copy-label="Message">${icon('copy', 14)} Copy Message</button>
+            <a class="button button--ghost button--small" href="${escapeHTML(mailtoUrl)}">Mail app</a>
+          </div>`;
+      }
+      this.showToast(popup ? 'Gmail compose opened in a new tab' : 'Click Open Pre-Filled Gmail to send');
+      return;
+    }
 
     this.isSubmitting = true;
     if (submitBtn) {
@@ -499,7 +522,7 @@ export class PortfolioController {
       status.innerHTML = '<strong>Sending your message...</strong><span>Connecting securely to deliver to ' + escapeHTML(recipient) + '.</span>';
     }
 
-    const result = await ContactService.sendMessage({ ...fields, recipient });
+    const result = await ContactService.sendMessage({ ...fields, profile });
 
     this.isSubmitting = false;
     if (submitBtn && document.body.contains(submitBtn)) {
@@ -534,21 +557,31 @@ export class PortfolioController {
       return;
     }
 
-    const isActivation = result.status === 'activation_required';
     if (status) {
-      status.className = `form-status-panel is-visible ${isActivation ? 'is-warning' : 'is-error'}`;
+      status.className = 'form-status-panel is-visible is-warning';
       status.innerHTML = `
-        <div class="form-status-head">${icon(isActivation ? 'spark' : 'mail', 16)}<strong>${isActivation ? 'One-time email activation pending' : 'Send straight via Gmail instead'}</strong></div>
-        <p>${escapeHTML(isActivation
-          ? `FormSubmit sent a one-time activation link to ${recipient}. Until it is clicked once, send your message instantly using Open in Gmail below.`
-          : `${result.message} Your message is preserved below — send it immediately in Gmail or copy it in one click.`)}</p>
+        <div class="form-status-head">${icon('mail', 16)}<strong>Send straight via Gmail instead</strong></div>
+        <p>${escapeHTML(result.message)} Your message is preserved below — send it immediately in Gmail or copy it in one click.</p>
         <div class="form-status-actions">
           <a class="button button--primary button--small" href="${escapeHTML(gmailUrl)}" target="_blank" rel="noopener noreferrer">${icon('mail', 14)} Open Pre-Filled Gmail</a>
           <button type="button" class="button button--outline button--small" data-copy="${escapeHTML(formattedText)}" data-copy-label="Message">${icon('copy', 14)} Copy Message</button>
           <a class="button button--ghost button--small" href="${escapeHTML(mailtoUrl)}">Mail app</a>
         </div>`;
     }
-    this.showToast(isActivation ? 'Click Open in Gmail to send right now' : 'Try Open in Gmail or Copy Message');
+    this.showToast('Click Open Pre-Filled Gmail to send');
+  }
+
+  copyDraftMessage(button) {
+    const form = this.root.querySelector('#contact-form');
+    const fields = form ? this.getFormFields(form) : {};
+    const text = fields.message
+      ? ContactService.createFormattedMessage(fields)
+      : PortfolioModel.getProfile().email;
+    const prevLabel = button.dataset.copyLabel;
+    button.dataset.copyLabel = fields.message ? 'Message draft' : 'Email';
+    this.copyText(text, button).finally(() => {
+      if (prevLabel !== undefined) button.dataset.copyLabel = prevLabel;
+    });
   }
 
   openGmailDraft() {
