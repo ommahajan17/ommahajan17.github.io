@@ -24,7 +24,7 @@ Right-click `index.html` and choose **Open with Live Server**.
 Drop your images inside the matching `assets/` subfolders using the recommended filenames documented in [`assets/README.md`](./assets/README.md):
 
 - `assets/profile/Om.jpeg` — Portrait on Home Hero & About
-- `assets/projects/` — Covers for all 9 projects (`walletx.jpg`, `societysync.jpg`, `pashuarogya.jpg`, `curopilot.jpg`, `civic-connect.jpg`, `vortex.jpg`, `sahyog-setu.jpg`, `token-optimizer.svg`, `todo-app.jpg`)
+- `assets/projects/` — Covers for all 10 projects (`pashuarogya.jpg`, `curopilot.jpg`, `vortex.jpg`, `walletx.jpg`, `societysync.jpg`, `codexepert.svg`, `civic-connect.jpg`, `sahyog-setu.jpg`, `token-optimizer.svg`, `todo-app.jpg`)
 - `assets/experience/arde-drdo.png`, `incubators-systems.png` — Optional organization logos (clean monogram fallback when omitted)
 - `assets/publication/pashuarogya-paper.jpg` — Research paper cover / visual
 - `assets/achievements/zeal-avishkar.jpg`, `sih-2025.jpg`, `prompt-engineering.jpg` — Achievement photos
@@ -43,7 +43,7 @@ This updates `assets/manifest.json` automatically. Any slot left empty gracefull
 - **About:** Bio narrative, portrait showcase, quick facts, 4-step Engineering Workflow, bright light-mode Code Inspector, and Academic Score Progression chart alongside Education cards.
 - **Skills:** Interactive Donut chart across **6 categories (47 total skills)** — including **AI Engineering, LLMs & RAG** — with category filter pills, jump-to-section legend, share bars, and live search.
 - **Experience:** Unified segmented summary bar, chronological Gantt timeline covering internships and dated projects, structured internship cards with verified org links, and engineering work principles.
-- **Projects:** PashuArogya flagship spotlight, domain coverage bar, category filters with live counts, live keyword search, Grid/List layout toggle, **20+ mini-projects** 4-year B.E. Computer Engineering syllabus showcase, accessible **Project Details Modal** (architecture layers, Prev/Next navigation, lightbox zoom), and all 9 projects (`PashuArogya`, `CuroPilot`, `V.O.R.T.E.X`, `WalletX`, `SocietySync`, `Civic Connect`, `Sahyog Setu`, `Token Optimizer`, `Todo App`).
+- **Projects:** PashuArogya flagship spotlight, domain coverage bar, category filters with live counts, live keyword search, Grid/List layout toggle, **20+ mini-projects** 4-year B.E. Computer Engineering syllabus showcase, accessible **Project Details Modal** (architecture layers, Prev/Next navigation, lightbox zoom), and all 10 projects (`PashuArogya`, `CuroPilot`, `V.O.R.T.E.X`, `WalletX`, `SocietySync`, `CodeXepert`, `Civic Connect`, `Sahyog Setu`, `Token Optimizer`, `Todo App`).
 - **Recognition:** Unified summary bar, featured IRE Journals publication cover with expandable author list, achievement photo cards, certifications grid + Google Drive certificates link, and academic comparison chart.
 - **Resume (`#/resume`):** Dedicated live preview with exact **1-page A4 `@media print` PDF export** (`#resume-print-root` + `src/styles/resume.css`).
 - **Contact:** Single-row availability/status bar (`Open to Software Engineering Jobs`, IST timezone, core stack, one-click `Copy contact info`), direct Email/Phone/LinkedIn/GitHub cards with Copy buttons, Pune map-grid card, quick-topic message templates, dismissible project topic prefill, live character counter, and validated `mailto:` draft composer.

@@ -540,13 +540,13 @@ export function getConsoleSnippets(profile, projects, skills) {
     },
     'projects.sql': {
       lang: 'sql',
-      raw: `SELECT name, period, highlight\nFROM om_portfolio.projects\nWHERE status = 'VERIFIED'\nORDER BY id ASC;\n\n-- Returns ${projects.length} rows:\n${projects.map((p) => `-- ${p.number} | ${p.name} (${p.period})`).join('\n')}`,
+      raw: `SELECT name, period, highlight\nFROM om_portfolio.projects\nWHERE status = 'VERIFIED'\nORDER BY id ASC;\n\n-- Portfolio projects:\n${projects.map((p) => `-- ${p.number} | ${p.name} (${p.period})`).join('\n')}`,
       html: `<span class="tok-kw">SELECT</span> name, period, highlight
 <span class="tok-kw">FROM</span> <span class="tok-type">om_portfolio.projects</span>
 <span class="tok-kw">WHERE</span> status = <span class="tok-str">'VERIFIED'</span>
 <span class="tok-kw">ORDER BY</span> id <span class="tok-kw">ASC</span>;
 
-<span class="tok-com">-- Returns ${projects.length} verified projects:</span>
+<span class="tok-com">-- Portfolio projects:</span>
 ${projects.map((p) => `<span class="tok-com">-- ${escapeHTML(p.number)} | ${escapeHTML(p.name)} (${escapeHTML(p.period)})</span>`).join('\n')}`
     },
     'skills.json': {

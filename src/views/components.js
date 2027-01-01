@@ -192,7 +192,7 @@ export function renderFooter() {
             <div class="footer-col">
               <h4>Showcase</h4>
               <nav class="footer-link-list" aria-label="Footer showcase links">
-                <a href="#/projects">Projects (${String(PortfolioModel.getProjects('All').length).padStart(2, '0')})</a>
+                <a href="#/projects">Projects</a>
                 <a href="#/recognition">Research &amp; Awards</a>
                 <a href="#/resume">Resume Preview</a>
                 <a href="#/contact">Contact Form</a>

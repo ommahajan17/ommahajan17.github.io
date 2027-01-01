@@ -2,8 +2,7 @@ import { PortfolioModel } from '../../models/portfolioModel.js';
 import { escapeHTML, icon, renderTagList, renderContactCta, renderSocialButtons, sectionHeading } from '../components.js';
 import { renderSmartMedia, renderPortraitPlaceholder, renderProjectArtwork, renderDomainRadar, renderTechMarquee, renderSystemPipeline, renderEngineerConsole, renderMiniProjectsShowcase } from '../visuals.js';
 
-function featuredProjectCard(project, totalProjects) {
-  const paddedTotal = String(totalProjects).padStart(2, '0');
+function featuredProjectCard(project) {
   return `
     <article class="project-card spot-card project-card--${escapeHTML(project.accent)} reveal" data-project-card>
       <div class="project-card__media">
@@ -14,7 +13,7 @@ function featuredProjectCard(project, totalProjects) {
           className: 'project-card__visual',
           lightbox: false
         })}
-        <span class="project-media-index">${escapeHTML(project.number)} / ${paddedTotal}</span>
+        <span class="project-media-index">${escapeHTML(project.number)}</span>
       </div>
       <div class="project-card__body">
         <div class="project-card__meta-row">
@@ -120,8 +119,8 @@ export function HomeView() {
 
     <section class="page-section section-space">
       <div class="container">
-        ${sectionHeading('FEATURED PROJECTS', 'Apps and systems I\'ve built.', { href: '#/projects', label: `See all ${allProjects.length} projects` })}
-        <div class="project-grid project-grid--home">${featuredProjects.map((project) => featuredProjectCard(project, allProjects.length)).join('')}</div>
+        ${sectionHeading('FEATURED PROJECTS', 'Apps and systems I\'ve built.', { href: '#/projects', label: 'See all projects' })}
+        <div class="project-grid project-grid--home">${featuredProjects.map((project) => featuredProjectCard(project)).join('')}</div>
         ${renderMiniProjectsShowcase(miniSummary)}
       </div>
     </section>

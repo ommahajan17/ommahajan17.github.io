@@ -14,6 +14,7 @@ const assetSlots = [
   { key: 'profile', dir: 'profile', baseNames: ['om-portrait', 'om', 'portrait', 'profile', 'avatar'] },
   { key: 'walletx', dir: 'projects', baseNames: ['walletx'] },
   { key: 'societysync', dir: 'projects', baseNames: ['societysync', 'society-sync', 'sociteysync'] },
+  { key: 'codexepert', dir: 'projects', baseNames: ['codexepert', 'code-xepert', 'codexpert'] },
   { key: 'pashuarogya', dir: 'projects', baseNames: ['pashuarogya'] },
   { key: 'curopilot', dir: 'projects', baseNames: ['curopilot'] },
   { key: 'civic-connect', dir: 'projects', baseNames: ['civic-connect', 'civic_connect'] },

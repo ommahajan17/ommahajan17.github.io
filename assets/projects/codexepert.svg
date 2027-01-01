@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="CodeXepert AI coding education and LMS platform illustration">
+  <defs>
+    <linearGradient id="cxBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#ecfdf5"/>
+    </linearGradient>
+    <linearGradient id="cxBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <linearGradient id="cxViolet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <filter id="cxShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#cxBg)"/>
+  <g stroke="#1d4ed8" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 120h1280M0 240h1280M0 360h1280M0 480h1280M0 600h1280"/>
+    <path d="M160 0v720M320 0v720M480 0v720M640 0v720M800 0v720M960 0v720M1120 0v720"/>
+  </g>
+
+  <circle cx="290" cy="180" r="210" fill="#1d4ed8" fill-opacity="0.07"/>
+  <circle cx="1010" cy="540" r="230" fill="#059669" fill-opacity="0.07"/>
+
+  <!-- Main LMS + Coding Workspace Window -->
+  <g filter="url(#cxShadow)">
+    <rect x="110" y="96" width="760" height="528" rx="26" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+    <!-- Top Bar -->
+    <rect x="110" y="96" width="760" height="58" rx="26" fill="#eff6ff"/>
+    <rect x="110" y="130" width="760" height="24" fill="#eff6ff"/>
+    <circle cx="148" cy="125" r="7" fill="#60a5fa"/>
+    <circle cx="172" cy="125" r="7" fill="#2dd4bf"/>
+    <circle cx="196" cy="125" r="7" fill="#34d399"/>
+    <rect x="234" y="113" width="166" height="24" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+    <text x="317" y="130" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1d4ed8">CodeXepert IDE</text>
+    <rect x="742" y="111" width="100" height="28" rx="14" fill="url(#cxBlue)"/>
+    <text x="792" y="129" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Run Tests</text>
+
+    <!-- Left Course Modules Sidebar -->
+    <rect x="136" y="178" width="194" height="418" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="158" y="210" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#64748b">LEARNING PATH</text>
+    <rect x="152" y="228" width="162" height="46" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <circle cx="174" cy="251" r="9" fill="#1d4ed8"/>
+    <path d="M170 251l3 3 5-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="192" y="244" width="102" height="12" rx="6" fill="#1d4ed8" fill-opacity="0.7"/>
+
+    <rect x="152" y="286" width="162" height="46" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="174" cy="309" r="9" fill="#059669"/>
+    <path d="M170 309l3 3 5-6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="192" y="302" width="88" height="12" rx="6" fill="#94a3b8"/>
+
+    <rect x="152" y="344" width="162" height="46" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="174" cy="367" r="9" fill="#0d9488"/>
+    <rect x="192" y="360" width="96" height="12" rx="6" fill="#94a3b8"/>
+
+    <rect x="152" y="402" width="162" height="46" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <circle cx="174" cy="425" r="9" fill="#cbd5e1"/>
+    <rect x="192" y="418" width="76" height="12" rx="6" fill="#cbd5e1"/>
+
+    <!-- Progress bar inside sidebar -->
+    <text x="158" y="510" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0f172a">PROGRESS</text>
+    <rect x="158" y="524" width="150" height="12" rx="6" fill="#e2e8f0"/>
+    <rect x="158" y="524" width="112" height="12" rx="6" fill="url(#cxBlue)"/>
+    <text x="158" y="562" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#475569">Learn → Practise → Build</text>
+
+    <!-- Code Editor Pane -->
+    <rect x="352" y="178" width="492" height="270" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="378" y="210" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#1d4ed8">Solution.java</text>
+    <g font-family="JetBrains Mono, monospace" font-size="14">
+      <text x="378" y="246" fill="#6d28d9">class</text><text x="430" y="246" fill="#0f172a">TwoSum</text><text x="492" y="246" fill="#64748b">{</text>
+      <text x="402" y="278" fill="#6d28d9">int[]</text><text x="456" y="278" fill="#0d9488">solve</text><text x="502" y="278" fill="#64748b">(int[] nums, int k) {</text>
+      <rect x="402" y="294" width="218" height="16" rx="8" fill="#bfdbfe"/>
+      <rect x="402" y="324" width="290" height="16" rx="8" fill="#99f6e4"/>
+      <rect x="424" y="354" width="194" height="16" rx="8" fill="#ddd6fe"/>
+      <text x="402" y="402" fill="#64748b">}</text>
+      <text x="378" y="428" fill="#64748b">}</text>
+    </g>
+
+    <!-- Sandbox Test Execution Output -->
+    <rect x="352" y="468" width="492" height="128" rx="16" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+    <text x="378" y="500" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#065f46">SANDBOXED EVALUATOR</text>
+    <circle cx="386" cy="530" r="10" fill="#059669"/>
+    <path d="M381 530l3.5 3.5 6-6.5" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="406" y="535" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Test Cases Passed</text>
+    <text x="720" y="535" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#059669">ISOLATED</text>
+    <rect x="378" y="556" width="438" height="14" rx="7" fill="#d1fae5"/>
+    <rect x="378" y="556" width="380" height="14" rx="7" fill="#059669"/>
+  </g>
+
+  <!-- Right Top: AI Tutor Card -->
+  <g filter="url(#cxShadow)">
+    <rect x="902" y="138" width="272" height="196" rx="22" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+    <rect x="928" y="164" width="48" height="48" rx="14" fill="url(#cxViolet)"/>
+    <path d="M952 175l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9z" fill="#ffffff"/>
+    <text x="990" y="186" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#0f172a">AI Tutor</text>
+    <text x="990" y="206" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#6d28d9">FastAPI · LLMs</text>
+    <rect x="928" y="232" width="220" height="14" rx="7" fill="#ede9fe"/>
+    <rect x="928" y="256" width="184" height="14" rx="7" fill="#ddd6fe"/>
+    <rect x="928" y="286" width="116" height="26" rx="13" fill="#f5f3ff" stroke="#c4b5fd"/>
+    <text x="986" y="303" text-anchor="middle" font-family="Plus Jakarta Sans, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#6d28d9">Guided Hints</text>
+  </g>
+
+  <!-- Right Bottom: Multi-Tenant Analytics & Career Card -->
+  <g filter="url(#cxShadow)">
+    <rect x="902" y="366" width="272" height="218" rx="22" fill="#ffffff" stroke="#99f6e4" stroke-width="2"/>
+    <text x="928" y="400" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#0d9488">LMS · ANALYTICS</text>
+    <rect x="928" y="492" width="28" height="44" rx="6" fill="#bfdbfe"/>
+    <rect x="970" y="468" width="28" height="68" rx="6" fill="#60a5fa"/>
+    <rect x="1012" y="444" width="28" height="92" rx="6" fill="#2563eb"/>
+    <rect x="1054" y="424" width="28" height="112" rx="6" fill="#0d9488"/>
+    <rect x="1096" y="406" width="28" height="130" rx="6" fill="#059669"/>
+    <text x="928" y="562" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#475569">Spring Boot · PostgreSQL</text>
+  </g>
+</svg>

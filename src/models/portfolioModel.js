@@ -67,7 +67,7 @@ export const PortfolioModel = {
         label: 'Mobile (Flutter)',
         shortLabel: 'Mobile',
         score: Math.min(100, Math.round((projectCounts.Mobile / portfolio.projects.length) * 90 + (allTools.has('flutter') ? 10 : 0))),
-        detail: `${projectCounts.Mobile} of ${portfolio.projects.length} projects`,
+        detail: 'Flutter · Dart & Mobile Apps',
         href: '#/projects'
       },
       {

@@ -18,7 +18,7 @@ import { renderHeader, renderFooter, renderProjectModal, renderLightbox, renderC
 import { renderSmartMedia, renderDomainRadar, renderSkillDonut, renderAcademicChart, renderChronologyTimeline, renderTechMarquee, renderSystemPipeline, renderEngineerConsole } from '../src/views/visuals.js';
 
 // Data model integrity
-assert.equal(PortfolioModel.getProjects('All').length, 9, 'All nine portfolio projects should be available');
+assert.equal(PortfolioModel.getProjects('All').length, 10, 'All ten portfolio projects should be available');
 assert.equal(PortfolioModel.getExperience().length, 2, 'Both internships should be available');
 assert.equal(PortfolioModel.getEducation().length, 3, 'All education records should be available');
 assert.equal(PortfolioModel.getPublication().period, 'December 2026');
@@ -34,7 +34,7 @@ assert.ok(SkillsView().includes('RAG Pipelines'));
 assert.ok(SkillsView().includes('AI Engineering, LLMs &amp; RAG'));
 
 const counts = PortfolioModel.getProjectCounts();
-assert.equal(counts.All, 9);
+assert.equal(counts.All, 10);
 for (const filter of projectFilters.slice(1)) {
   const matching = PortfolioModel.getProjects(filter);
   assert.ok(matching.length > 0, `At least one project should match filter ${filter}`);
@@ -137,18 +137,22 @@ assert.deepEqual(allProjects.slice(0, 3).map((p) => p.name), ['PashuArogya', 'Cu
 const modalHtml = renderProjectModal(allProjects[0], 0, allProjects.length);
 assert.ok(modalHtml.includes('role="dialog"'));
 assert.ok(modalHtml.includes('HOW IT IS BUILT'));
-assert.ok(modalHtml.includes('01 of 09'));
+assert.equal(modalHtml.includes('01 of 10'), true);
 assert.ok(modalHtml.includes('#/contact?topic=PashuArogya'));
 const walletModal = renderProjectModal(PortfolioModel.getProjectById('walletx'), 3, allProjects.length);
 assert.ok(walletModal.includes('https://github.com/ommahajan17/WalletX'));
-assert.equal(renderProjectModal(null, 0, 9), '');
+assert.equal(renderProjectModal(null, 0, 10), '');
 assert.ok(renderLightbox('./assets/test.jpg', 'Preview "1"').includes('Preview &quot;1&quot;'));
 
 // Header & Footer
 assert.ok(renderHeader('home', 'light').includes('aria-current="page"'));
 assert.ok(renderHeader('home', 'light').includes('open-palette'));
 assert.ok(HomeView().includes('hero-rotating-role'));
-assert.ok(HomeView().includes('data-countup="09"'));
+assert.ok(HomeView().includes('data-countup="10"'));
+assert.ok(!HomeView().includes('See all 10 projects'), 'Home should keep project count minimal');
+assert.ok(!HomeView().includes('01 / 10'), 'Home cards should show 01 without repeating / 10');
+assert.ok(!renderFooter().includes('Projects (10)'), 'Footer link should not repeat project count');
+assert.ok(ProjectsView().includes('CodeXepert'));
 assert.ok(ProjectsView().includes('SocietySync'));
 assert.ok(ProjectsView().includes('Token Optimizer'));
 assert.ok(HomeView().includes('marquee-track'));
@@ -194,7 +198,7 @@ const ldMatch = indexHtml.match(/<script type="application\/ld\+json">([\s\S]*?)
 assert.ok(ldMatch, 'JSON-LD structured data script should exist');
 const ldJson = JSON.parse(ldMatch[1]);
 assert.ok(Array.isArray(ldJson['@graph']) && ldJson['@graph'].length === 4, 'JSON-LD @graph should define ProfilePage, Person, ScholarlyArticle, and ItemList');
-assert.equal(ldJson['@graph'][3].numberOfItems, 9, 'JSON-LD ItemList should match 9 projects');
+assert.equal(ldJson['@graph'][3].numberOfItems, 10, 'JSON-LD ItemList should match 10 projects');
 
 // Router parsing
 const originalWindow = globalThis.window;
