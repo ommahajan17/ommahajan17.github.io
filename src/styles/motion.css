@@ -1214,4 +1214,237 @@
   .hero-portrait-frame { animation: none !important; transform: none !important; }
   .wire-dash { animation: none !important; }
   .live-pulse-dot { animation: none !important; }
+  .hero-title .serif-accent,
+  .hero-copy .reveal,
+  .page-transition,
+  .mini-showcase.is-visible .mini-stage,
+  .mini-showcase.is-visible .mini-domain-tile {
+    animation: none !important;
+    transition: none !important;
+  }
+  .mini-showcase .mini-stage,
+  .mini-showcase .mini-domain-tile {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .button--primary { transform: none !important; }
+}
+
+/* ============================================================
+   FLAGSHIP UI/UX MOTION SUITE (60fps GPU-composited)
+   ============================================================ */
+
+/* Refined spring-settled page transition */
+.page-transition {
+  animation: page-glide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes page-glide-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Live subtle gradient shimmer on hero italic serif accent */
+.hero-title .serif-accent {
+  background: linear-gradient(120deg, var(--blue) 0%, var(--teal) 45%, var(--emerald) 75%, var(--blue) 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: serif-shimmer 7.5s ease-in-out infinite;
+}
+
+@keyframes serif-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Hero staggered glide choreography */
+.hero-copy .reveal {
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-copy .reveal:nth-child(2) { transition-delay: 60ms; }
+.hero-copy .reveal:nth-child(3) { transition-delay: 120ms; }
+.hero-copy .reveal:nth-child(4) { transition-delay: 180ms; }
+.hero-copy .reveal:nth-child(5) { transition-delay: 240ms; }
+.hero-copy .reveal:nth-child(6) { transition-delay: 300ms; }
+.hero-copy .reveal:nth-child(7) { transition-delay: 360ms; }
+
+/* Luminous top scroll-progress bar */
+.scroll-progress {
+  box-shadow: 0 0 12px rgba(29, 78, 216, 0.45);
+}
+
+/* Live circular reading-progress ring on Back-to-Top button */
+.back-to-top {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 32px rgba(29, 78, 216, 0.22);
+}
+
+.progress-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.progress-ring__track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.5;
+}
+
+.progress-ring__fill {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+.back-to-top .icon {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated top gradient bar reveal on project cards (uses ::after to avoid .spot-card::before) */
+.project-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--teal), var(--emerald));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.project-card--emerald::after { background: linear-gradient(90deg, var(--emerald), var(--teal)); }
+.project-card--violet::after { background: linear-gradient(90deg, var(--violet), var(--blue)); }
+.project-card--amber::after { background: linear-gradient(90deg, var(--amber), #f59e0b); }
+.project-card--teal::after { background: linear-gradient(90deg, var(--teal), var(--blue)); }
+
+.project-card:hover::after {
+  transform: scaleX(1);
+}
+
+/* Soft light-sheen sweep across project & flagship covers on hover */
+.project-card__media::after,
+.flagship-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.32) 50%, transparent 70%);
+  transform: translateX(-115%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.project-card:hover .project-card__media::after,
+.flagship-card:hover .flagship-card__media::after {
+  transform: translateX(115%);
+}
+
+/* Tactile spring elevation across cards & interactive chips */
+.kpi-card,
+.home-experience-row,
+.achievement-card,
+.cert-tile,
+.contact-focus-pills span {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.24s ease, background-color 0.2s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--blue-border);
+  box-shadow: var(--shadow-md);
+}
+
+.cert-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-focus-pills span:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--blue-border);
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+/* Soft pulsing ring on portrait frame hover (keeps Om.jpeg untouched!) */
+.hero-portrait-frame {
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(29, 78, 216, 0.08);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+.hero-portrait-frame:hover {
+  box-shadow: 0 28px 66px rgba(29, 78, 216, 0.16), 0 0 0 2px rgba(29, 78, 216, 0.16);
+}
+
+/* Staggered scroll entrance for 20+ Mini Projects showcase */
+.mini-showcase .mini-stage,
+.mini-showcase .mini-domain-tile {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.mini-showcase.is-visible .mini-stage,
+.mini-showcase.is-visible .mini-domain-tile {
+  animation: mini-pop-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mini-showcase.is-visible .mini-stage:nth-child(2) { animation-delay: 70ms; }
+.mini-showcase.is-visible .mini-stage:nth-child(3) { animation-delay: 140ms; }
+.mini-showcase.is-visible .mini-stage:nth-child(4) { animation-delay: 210ms; }
+
+.mini-showcase.is-visible .mini-domain-tile:nth-child(1) { animation-delay: 100ms; }
+.mini-showcase.is-visible .mini-domain-tile:nth-child(2) { animation-delay: 145ms; }
+.mini-showcase.is-visible .mini-domain-tile:nth-child(3) { animation-delay: 190ms; }
+.mini-showcase.is-visible .mini-domain-tile:nth-child(4) { animation-delay: 235ms; }
+.mini-showcase.is-visible .mini-domain-tile:nth-child(5) { animation-delay: 280ms; }
+.mini-showcase.is-visible .mini-domain-tile:nth-child(6) { animation-delay: 325ms; }
+.mini-showcase.is-visible .mini-domain-tile:nth-child(7) { animation-delay: 370ms; }
+.mini-showcase.is-visible .mini-domain-tile:nth-child(8) { animation-delay: 415ms; }
+
+@keyframes mini-pop-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Magnetic primary button smoothness */
+.button--primary {
+  will-change: transform;
+}
+
+/* Crisp accessible keyboard focus halo */
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }

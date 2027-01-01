@@ -57,6 +57,7 @@ export class PortfolioController {
     this.ideTab = 'Profile.java';
     this.constellation = null;
     this.portraitFrame = null;
+    this.activeMagnetBtn = null;
     this.copyTimers = new WeakMap();
     this.onHashChange = this.render.bind(this);
     this.onDocumentClick = this.handleClick.bind(this);
@@ -64,6 +65,7 @@ export class PortfolioController {
     this.onDocumentInput = this.handleInput.bind(this);
     this.onDocumentBlur = this.handleBlur.bind(this);
     this.onPointerMove = this.handleSpotlightMove.bind(this);
+    this.onPointerOut = this.handleMagneticLeave.bind(this);
     this.onPortraitMove = this.handlePortraitTilt.bind(this);
     this.onPortraitLeave = this.resetPortraitTilt.bind(this);
     this.onMediaError = this.handleMediaError.bind(this);
@@ -80,6 +82,7 @@ export class PortfolioController {
     document.addEventListener('error', this.onMediaError, true);
     if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.addEventListener('pointermove', this.onPointerMove, { passive: true });
+      document.addEventListener('pointerout', this.onPointerOut, { passive: true });
     }
     window.addEventListener('hashchange', this.onHashChange);
     window.addEventListener('scroll', this.onScroll, { passive: true });
@@ -104,6 +107,7 @@ export class PortfolioController {
     document.removeEventListener('focusout', this.onDocumentBlur);
     document.removeEventListener('error', this.onMediaError, true);
     document.removeEventListener('pointermove', this.onPointerMove);
+    document.removeEventListener('pointerout', this.onPointerOut);
     window.removeEventListener('hashchange', this.onHashChange);
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('keydown', this.onKeyDown);
@@ -152,13 +156,26 @@ export class PortfolioController {
           : View();
 
     this.detachPortraitTilt();
+    this.activeMagnetBtn = null;
     this.root.innerHTML = `
       ${renderHeader(route, this.theme)}
       <main id="main-content" class="page-content" tabindex="-1">
         <div class="page-transition" id="page-transition">${pageMarkup}</div>
       </main>
       ${renderFooter()}
-      <button class="back-to-top" type="button" data-action="back-to-top" aria-label="Back to top">${icon('arrowUp', 18)}</button>
+      <button class="back-to-top" type="button" data-action="back-to-top" aria-label="Back to top">
+        <svg class="progress-ring" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1d4ed8"/>
+              <stop offset="100%" stop-color="#0d9488"/>
+            </linearGradient>
+          </defs>
+          <circle class="progress-ring__track" cx="24" cy="24" r="21" />
+          <circle class="progress-ring__fill" id="scroll-ring-fill" cx="24" cy="24" r="21" stroke-dasharray="131.95" stroke-dashoffset="131.95" />
+        </svg>
+        ${icon('arrowUp', 17)}
+      </button>
     `;
 
     document.title = this.getPageTitle(route);
@@ -945,11 +962,37 @@ export class PortfolioController {
   }
 
   handleSpotlightMove(event) {
-    const target = event.target instanceof Element ? event.target.closest('.spot-card') : null;
-    if (!target) return;
-    const rect = target.getBoundingClientRect();
-    target.style.setProperty('--mx', `${(event.clientX - rect.left).toFixed(1)}px`);
-    target.style.setProperty('--my', `${(event.clientY - rect.top).toFixed(1)}px`);
+    const el = event.target instanceof Element ? event.target : null;
+    if (!el) return;
+    const target = el.closest('.spot-card');
+    if (target) {
+      const rect = target.getBoundingClientRect();
+      target.style.setProperty('--mx', `${(event.clientX - rect.left).toFixed(1)}px`);
+      target.style.setProperty('--my', `${(event.clientY - rect.top).toFixed(1)}px`);
+    }
+    const magBtn = el.closest('.button--primary');
+    if (magBtn && !magBtn.disabled) {
+      if (this.activeMagnetBtn && this.activeMagnetBtn !== magBtn) {
+        this.activeMagnetBtn.style.removeProperty('transform');
+      }
+      const r = magBtn.getBoundingClientRect();
+      const dx = Math.max(-4, Math.min(4, ((event.clientX - (r.left + r.width / 2)) / r.width) * 8));
+      const dy = Math.max(-3, Math.min(3, ((event.clientY - (r.top + r.height / 2)) / r.height) * 6));
+      magBtn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      this.activeMagnetBtn = magBtn;
+    } else if (this.activeMagnetBtn) {
+      this.activeMagnetBtn.style.removeProperty('transform');
+      this.activeMagnetBtn = null;
+    }
+  }
+
+  handleMagneticLeave(event) {
+    if (!this.activeMagnetBtn) return;
+    const related = event.relatedTarget;
+    if (!(related instanceof Element) || !this.activeMagnetBtn.contains(related)) {
+      this.activeMagnetBtn.style.removeProperty('transform');
+      this.activeMagnetBtn = null;
+    }
   }
 
   startLiveClock() {
@@ -1221,6 +1264,11 @@ export class PortfolioController {
     if (header) header.classList.toggle('is-scrolled', window.scrollY > 12);
     const topButton = this.root.querySelector('.back-to-top');
     if (topButton) topButton.classList.toggle('is-visible', window.scrollY > 600);
+    const ringFill = this.root.querySelector('#scroll-ring-fill');
+    if (ringFill) {
+      const circumference = 131.95;
+      ringFill.setAttribute('stroke-dashoffset', (circumference * (1 - progress / 100)).toFixed(2));
+    }
   }
 
   showToast(message) {
