@@ -332,7 +332,7 @@ export function renderChronologyTimeline(timeline) {
       <div class="gantt-header">
         <div>
           <p class="eyebrow">CHRONOLOGICAL OVERVIEW</p>
-          <h3>Internships &amp; Projects (Jun 2025 — Dec 2026)</h3>
+          <h3>Internships &amp; Projects (Jun 2025 — Jan 2027)</h3>
         </div>
         <div class="gantt-legend">
           <span><i class="gantt-dot gantt-dot--blue"></i> Internship</span>

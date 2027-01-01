@@ -101,7 +101,8 @@ pages.forEach((page, index) => {
 assert.ok(renderFooter().includes('https://www.linkedin.com/in/ommahajan1701'));
 assert.ok(renderFooter().includes('https://github.com/ommahajan17'));
 assert.ok(AboutView().includes('Om Milind Mahajan'), 'About should include full name from resume');
-assert.ok(ExperienceView().includes('Current Internship'), 'ARDE–DRDO should show Current Internship badge');
+assert.ok(ExperienceView().includes('Oct 2026 — Jan 2027'), 'ARDE–DRDO should reflect Jan 2027 resume end date');
+assert.ok(ProjectsView().includes('AI / LLM Token Optimization Project'));
 const resumeSheet = renderResumeSheet();
 ['OM MILIND MAHAJAN', 'ommahajan1701@gmail.com', 'ommahajan17.github.io', 'linkedin.com/in/ommahajan1701', 'github.com/ommahajan17', 'WalletX', 'PashuArogya', 'ARDE', 'IRE Journals', '8.78 / 10 CGPA'].forEach((token) => {
   assert.ok(resumeSheet.includes(token), `Resume sheet should include "${token}"`);

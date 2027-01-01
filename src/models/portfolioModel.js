@@ -101,13 +101,13 @@ export const PortfolioModel = {
     ];
   },
   getTimelineEntries() {
-    // Chronological span Jun 2025 (month 0) to Dec 2026 (month 18) = 19 months total
+    // Chronological span Jun 2025 (month 0) to Jan 2027 (month 19) = 20 months total
     const parseYm = (ym) => {
       const [y, m] = ym.split('-').map(Number);
       return y * 12 + (m - 1);
     };
     const origin = parseYm('2025-06');
-    const span = parseYm('2026-12') - origin + 1;
+    const span = parseYm('2027-01') - origin + 1;
 
     const toBar = (start, end) => {
       const s = Math.max(0, parseYm(start) - origin);
@@ -142,7 +142,7 @@ export const PortfolioModel = {
     ];
 
     return {
-      labels: ['Jun 25', 'Sep 25', 'Dec 25', 'Mar 26', 'Jun 26', 'Sep 26', 'Dec 26'],
+      labels: ['Jun 25', 'Sep 25', 'Dec 25', 'Mar 26', 'Jun 26', 'Sep 26', 'Jan 27'],
       items
     };
   },
