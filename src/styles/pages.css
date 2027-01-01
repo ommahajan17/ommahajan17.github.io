@@ -57,7 +57,7 @@
 .hero-title {
   margin: 0;
   color: var(--text);
-  font-size: clamp(2.4rem, 4.3vw, 3.85rem);
+  font-size: clamp(1.95rem, 4.3vw, 3.85rem);
   font-weight: 800;
   line-height: 1.09;
   letter-spacing: -0.04em;
@@ -2641,29 +2641,69 @@ a.contact-detail-card:hover {
 }
 
 @media (max-width: 600px) {
-  .hero-section { padding-block: 36px 46px; }
+  .hero-section { padding-block: 30px 44px; }
+  .hero-portrait-frame { width: min(100%, 280px); }
+  .hero-badge-strip { width: min(100%, 340px); gap: 8px; }
+  .hero-credential-chip { padding: 10px 11px; gap: 8px; }
+  .hero-credential-chip strong { font-size: 12px; }
+  .hero-credential-chip span { font-size: 10.5px; }
   .hero-actions .button { width: 100%; }
-  .flagship-card__body { padding: 22px; }
+  .hero-meta { flex-wrap: wrap; gap: 8px; }
+  .meta-separator { display: none; }
+  .flagship-card__body { padding: 22px 18px; }
   .flagship-actions .button { width: 100%; }
   .about-actions-row .button { width: 100%; }
   .hero-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .kpi-card { padding: 16px; }
-  .kpi-card strong { font-size: 26px; }
+  .kpi-card { padding: 15px 13px; }
+  .kpi-card strong { font-size: 25px; }
+  .kpi-label { font-size: 12px; }
   .capability-mini-grid { grid-template-columns: 1fr; }
   .about-facts { grid-template-columns: 1fr; }
   .process-grid { grid-template-columns: 1fr; }
   .achievements-grid { grid-template-columns: 1fr; }
   .cert-grid { grid-template-columns: 1fr; }
+  .experience-card,
+  .contact-form { padding: 22px 18px; }
   .experience-identity { flex-direction: column; gap: 14px; }
+  .contact-detail-row { grid-template-columns: minmax(0, 1fr) 46px; }
+  .contact-detail-card { padding: 15px 14px; gap: 11px; }
+  .contact-form input,
+  .contact-form textarea,
+  .search-field input,
+  .palette-search input { font-size: 16px; }
   .search-field--compact { width: 100%; min-width: 0; }
   .project-toolbar__left,
   .project-toolbar__right { width: 100%; justify-content: space-between; }
+  .project-filters,
+  .skill-filter-bar { gap: 6px; }
+  .filter-button { min-height: 36px; padding: 7px 12px; font-size: 12.5px; }
   .not-found-actions .button { width: 100%; }
-  .academic-bars { gap: 12px; }
+  .academic-bars { gap: 10px; }
   .academic-bar-track { height: 140px; }
-  .focus-panel { padding: 26px 22px; }
-  .publication-feature { padding: 22px; }
-  .gantt-card { padding: 20px; }
+  .focus-panel { padding: 24px 18px; }
+  .publication-feature { padding: 20px 18px; }
+  .gantt-card { padding: 18px 16px; }
+  .gantt-scroll { -webkit-overflow-scrolling: touch; }
   .gantt-axis-row,
-  .gantt-row { grid-template-columns: 160px 1fr; gap: 12px; }
+  .gantt-row { grid-template-columns: 150px 1fr; gap: 10px; }
+}
+
+@media (max-width: 380px) {
+  .hero-badge-strip { grid-template-columns: 1fr; }
+  .contact-status-bar { padding: 12px; }
+}
+
+@media (hover: none) {
+  .project-card:hover,
+  .kpi-card:hover,
+  .mini-domain-tile:hover,
+  .cert-tile:hover,
+  .experience-card:hover,
+  .achievement-card:hover,
+  .process-card:hover,
+  .education-card:hover,
+  .skill-group-card:hover,
+  .header-cta:hover,
+  .footer-icon-chip:hover,
+  a.contact-detail-card:hover { transform: none; }
 }

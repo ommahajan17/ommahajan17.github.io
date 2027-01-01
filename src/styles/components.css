@@ -974,11 +974,14 @@
     top: 70px;
     right: 0;
     left: 0;
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 2px;
-    padding: 14px 20px 22px;
+    padding: 14px 20px max(22px, env(safe-area-inset-bottom));
     border: 0;
     border-bottom: 1px solid var(--line);
     border-radius: 0;
@@ -1001,21 +1004,34 @@
 }
 
 @media (max-width: 600px) {
+  .header-inner { gap: 8px; }
+  .brand { gap: 8px; }
+  .brand-badge { width: 34px; height: 34px; font-size: 13px; border-radius: 10px; }
+  .brand-text strong { font-size: 14px; }
+  .header-actions { gap: 6px; }
   .theme-pill span { display: none; }
-  .theme-pill { padding-inline: 10px; }
+  .theme-pill { min-height: 36px; padding-inline: 10px; }
+  .icon-button { width: 36px; height: 36px; }
   .project-grid { grid-template-columns: 1fr; }
+  .footer-card { border-radius: 18px; }
   .footer-cta-bar { padding: 22px 20px; }
   .footer-cta-bar__actions { width: 100%; }
-  .footer-cta-bar__actions .button { flex: 1; }
+  .footer-cta-bar__actions .button { flex: 1 1 130px; }
   .footer-main-grid { grid-template-columns: 1fr; padding: 24px 20px; gap: 26px; }
   .footer-brand-col { grid-column: auto; }
   .footer-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-bottom__right { width: 100%; justify-content: space-between; gap: 10px; }
   .closing-cta__actions { width: 100%; flex-direction: column; }
   .closing-cta__actions .button { width: 100%; }
   .arch-grid { grid-template-columns: 1fr; }
-  .modal-backdrop { padding: 10px; align-items: end; }
-  .project-modal { max-height: 90vh; border-radius: var(--radius-lg); }
-  .project-modal__body, .project-modal__footer { padding-inline: 20px; }
+  .modal-backdrop { padding: 8px; align-items: end; }
+  .project-modal { max-height: 92dvh; border-radius: var(--radius-lg); }
+  .project-modal__body, .project-modal__footer { padding-inline: 18px; }
   .project-modal__actions .button { width: 100%; }
-  .back-to-top { right: 16px; bottom: 16px; }
+  .back-to-top {
+    right: max(14px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+  }
 }

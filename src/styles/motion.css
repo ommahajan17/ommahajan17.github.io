@@ -676,6 +676,7 @@
 .ide-body {
   padding: 20px 0;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
 }
 
@@ -755,6 +756,7 @@
 
 .pipeline-scroll {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
 }
 
@@ -870,6 +872,8 @@
 
 @media (max-width: 600px) {
   .contact-copy-all { width: 100%; }
+  .summary-chip { padding: 14px 12px; }
+  .summary-chip strong { font-size: 18px; }
 }
 
 .about-actions-row {
