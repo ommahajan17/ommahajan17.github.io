@@ -150,7 +150,8 @@ assert.ok(renderLightbox('./assets/test.jpg', 'Preview "1"').includes('Preview &
 assert.ok(renderHeader('home', 'light').includes('aria-current="page"'));
 assert.ok(renderHeader('home', 'light').includes('open-palette'));
 assert.ok(HomeView().includes('hero-rotating-role'));
-assert.ok(HomeView().includes('data-countup="10"'));
+assert.ok(HomeView().includes('data-countup="30+"'));
+assert.ok(HomeView().includes('10 major · 20+ mini projects'));
 assert.ok(!HomeView().includes('See all 10 projects'), 'Home should keep project count minimal');
 assert.ok(!HomeView().includes('01 / 10'), 'Home cards should show 01 without repeating / 10');
 assert.ok(!renderFooter().includes('Projects (10)'), 'Footer link should not repeat project count');

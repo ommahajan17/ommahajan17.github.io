@@ -1098,21 +1098,26 @@ export class PortfolioController {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const animateValue = (el) => {
-      const finalText = el.dataset.countup || el.textContent;
-      const numeric = parseFloat(finalText);
+      const finalText = String(el.dataset.countup || el.textContent).trim();
+      const match = finalText.match(/^(\d+(?:\.\d+)?)(.*)$/);
+      if (!match) return;
+      const numericPart = match[1];
+      const suffix = match[2] || '';
+      const numeric = parseFloat(numericPart);
       if (Number.isNaN(numeric)) return;
-      const isDecimal = finalText.includes('.');
-      const decimals = isDecimal ? finalText.split('.')[1].length : 0;
-      const padWidth = !isDecimal && finalText.startsWith('0') ? finalText.length : 0;
+      const isDecimal = numericPart.includes('.');
+      const decimals = isDecimal ? numericPart.split('.')[1].length : 0;
+      const padWidth = !isDecimal && numericPart.startsWith('0') ? numericPart.length : 0;
       const start = performance.now();
       const duration = 850;
       const tick = (now) => {
         const progress = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - progress, 4);
         const current = numeric * eased;
-        el.textContent = isDecimal
+        const formatted = isDecimal
           ? current.toFixed(decimals)
           : String(Math.round(current)).padStart(padWidth, '0');
+        el.textContent = `${formatted}${suffix}`;
         if (progress < 1) requestAnimationFrame(tick);
         else el.textContent = finalText;
       };

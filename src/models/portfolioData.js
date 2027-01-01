@@ -44,7 +44,7 @@ export const portfolio = {
   },
   stats: [
     { value: '02', label: 'Engineering internships', sublabel: 'ARDE–DRDO & Incubators' },
-    { value: '10', label: 'Major projects', sublabel: '+ 20+ academic mini projects' },
+    { value: '30+', label: 'Total projects', sublabel: '10 major · 20+ mini projects' },
     { value: '01', label: 'Research publication', sublabel: 'IRE Journals · Dec 2026' },
     { value: '8.78', label: 'B.E. CGPA / 10', sublabel: 'Computer Engineering' }
   ],
