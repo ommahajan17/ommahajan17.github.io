@@ -28,8 +28,8 @@ export function ExperienceView() {
 
         <div class="summary-strip reveal">
           <div class="summary-chip"><strong>02</strong><span>Internships</span></div>
-          <div class="summary-chip"><strong>4 mos</strong><span>ARDE – DRDO</span></div>
-          <div class="summary-chip"><strong>5 mos</strong><span>Incubators Systems</span></div>
+          <div class="summary-chip"><strong>6 mos</strong><span>ARDE – DRDO</span></div>
+          <div class="summary-chip"><strong>6 mos</strong><span>Incubators Systems</span></div>
           <div class="summary-chip"><strong>Pune</strong><span>On-site / Hybrid</span></div>
         </div>
 
