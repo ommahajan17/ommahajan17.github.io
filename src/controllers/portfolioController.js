@@ -203,7 +203,7 @@ export class PortfolioController {
       about: 'Learn about Om Milind Mahajan, final-year B.E. Computer Engineering student at Zeal College of Engineering & Research (8.78 CGPA), internships, workflow, and academic journey.',
       skills: 'Explore 47 technical skills across 6 categories: Java, Python, Dart, TypeScript, Spring Boot, Angular, Flutter, PostgreSQL, MySQL, PostGIS, LLMs, RAG Pipelines, and AI Agents.',
       experience: 'Software engineering internship timeline featuring ARDE–DRDO (Java Full Stack Developer Intern) and Incubators Systems (Flutter & AI Software Developer Intern).',
-      projects: 'Explore 10 major projects (PashuArogya, CuroPilot, V.O.R.T.E.X, WalletX, SocietySync, CodeXepert, Civic Connect, Sahyog Setu, Token Optimizer, Todo App) plus 20+ academic mini projects.',
+      projects: 'Explore 10 major projects (PashuArogya, CuroPilot, V.O.R.T.E.X, WalletX, Token Optimizer, CodeXepert, Civic Connect, Sahyog Setu, SocietySync, Todo App) plus 20+ academic mini projects.',
       recognition: 'Co-authored IRE Journals research paper on PashuArogya, Smart India Hackathon 2025 selection, Zeal Avishkar 2026 leadership, Prompt Engineering 2nd place, and certifications.',
       resume: 'Executive one-page A4 resume preview and PDF export for Om Milind Mahajan — Full-Stack, Mobile & AI Software Engineer.',
       contact: 'Contact Om Milind Mahajan in Pune, India for software engineering jobs, project collaborations, or technical walkthroughs via email, phone, LinkedIn, or GitHub.',

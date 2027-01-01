@@ -134,6 +134,8 @@ assert.ok(prefilledContact.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
 // Modal & lightbox rendering
 const allProjects = PortfolioModel.getProjects('All');
 assert.deepEqual(allProjects.slice(0, 3).map((p) => p.name), ['PashuArogya', 'CuroPilot', 'V.O.R.T.E.X']);
+assert.equal(allProjects[4].name, 'Token Optimizer');
+assert.equal(allProjects[8].name, 'SocietySync');
 const modalHtml = renderProjectModal(allProjects[0], 0, allProjects.length);
 assert.ok(modalHtml.includes('role="dialog"'));
 assert.ok(modalHtml.includes('HOW IT IS BUILT'));

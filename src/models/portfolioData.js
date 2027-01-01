@@ -248,25 +248,25 @@ export const portfolio = {
       repositoryUrl: 'https://github.com/ommahajan17/WalletX'
     },
     {
-      id: 'societysync',
-      assetKey: 'societysync',
-      expectedAsset: 'assets/projects/societysync.jpg',
+      id: 'token-optimizer',
+      assetKey: 'token-optimizer',
+      expectedAsset: 'assets/projects/token-optimizer.svg',
       number: '05',
-      name: 'SocietySync',
-      subtitle: 'Smart Housing Society Management System',
-      period: 'Full-Stack Web',
-      categories: ['Full Stack', 'Backend'],
-      accent: 'teal',
-      symbol: 'SY',
-      description: 'A centralized web platform that brings housing society admins, residents, and maintenance staff together — covering billing and dues, complaints, facility bookings, visitor records, notices, polls, and expense tracking.',
-      stack: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'Spring Security', 'JWT', 'Spring Data JPA', 'Hibernate', 'MySQL', 'Flyway'],
+      name: 'Token Optimizer',
+      subtitle: 'Python AI/ML Optimization Project',
+      period: 'Python · AI/ML',
+      categories: ['AI/ML'],
+      accent: 'violet',
+      symbol: 'TO',
+      description: 'A Python AI/ML project focused on token optimization workflows. Detailed architecture, algorithms, and verified benchmark documentation are ready to expand once the repository source is shared.',
+      stack: ['Python', 'AI/ML'],
       architecture: [
-        { layer: 'Web Frontend', tools: 'Angular, TypeScript, HTML, CSS' },
-        { layer: 'REST Backend', tools: 'Java, Spring Boot, Spring Web' },
-        { layer: 'Security & Roles', tools: 'Spring Security, JWT (4 User Roles)' },
-        { layer: 'Data Layer', tools: 'Spring Data JPA, Hibernate, MySQL, Flyway' }
+        { layer: 'Language', tools: 'Python' },
+        { layer: 'Domain', tools: 'AI / ML Optimization' },
+        { layer: 'Scope', tools: 'Token Optimization Workflows' },
+        { layer: 'Status', tools: 'Private / Source-Verification Pending' }
       ],
-      highlight: 'Angular + Spring Boot',
+      highlight: 'Python AI/ML',
       repositoryUrl: ''
     },
     {
@@ -340,25 +340,25 @@ export const portfolio = {
       repositoryUrl: ''
     },
     {
-      id: 'token-optimizer',
-      assetKey: 'token-optimizer',
-      expectedAsset: 'assets/projects/token-optimizer.svg',
+      id: 'societysync',
+      assetKey: 'societysync',
+      expectedAsset: 'assets/projects/societysync.jpg',
       number: '09',
-      name: 'Token Optimizer',
-      subtitle: 'Python AI/ML Optimization Project',
-      period: 'Python · AI/ML',
-      categories: ['AI/ML'],
-      accent: 'violet',
-      symbol: 'TO',
-      description: 'A Python AI/ML project focused on token optimization workflows. Detailed architecture, algorithms, and verified benchmark documentation are ready to expand once the repository source is shared.',
-      stack: ['Python', 'AI/ML'],
+      name: 'SocietySync',
+      subtitle: 'Smart Housing Society Management System',
+      period: 'Full-Stack Web',
+      categories: ['Full Stack', 'Backend'],
+      accent: 'teal',
+      symbol: 'SY',
+      description: 'A centralized web platform that brings housing society admins, residents, and maintenance staff together — covering billing and dues, complaints, facility bookings, visitor records, notices, polls, and expense tracking.',
+      stack: ['Angular', 'TypeScript', 'Java', 'Spring Boot', 'Spring Security', 'JWT', 'Spring Data JPA', 'Hibernate', 'MySQL', 'Flyway'],
       architecture: [
-        { layer: 'Language', tools: 'Python' },
-        { layer: 'Domain', tools: 'AI / ML Optimization' },
-        { layer: 'Scope', tools: 'Token Optimization Workflows' },
-        { layer: 'Status', tools: 'Private / Source-Verification Pending' }
+        { layer: 'Web Frontend', tools: 'Angular, TypeScript, HTML, CSS' },
+        { layer: 'REST Backend', tools: 'Java, Spring Boot, Spring Web' },
+        { layer: 'Security & Roles', tools: 'Spring Security, JWT (4 User Roles)' },
+        { layer: 'Data Layer', tools: 'Spring Data JPA, Hibernate, MySQL, Flyway' }
       ],
-      highlight: 'Python AI/ML',
+      highlight: 'Angular + Spring Boot',
       repositoryUrl: ''
     },
     {
